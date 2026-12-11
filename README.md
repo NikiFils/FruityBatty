@@ -1,8 +1,13 @@
 # FruityBatty
 
-![FruityBatty](screenshots/main.png)
-
-![Settings](screenshots/settings.png)
+<p align="center">
+  <img src="screenshots/settings.png" width="45%" alt="Окно настроек: дружба, ползунки, характер, звук" />
+  <img src="screenshots/tray.png" width="45%" alt="Меню иконки в трее с открытым подменю «Аксессуары»" />
+</p>
+<p align="center">
+  <img src="screenshots/about.png" width="45%" alt="Окно «О программе»" />
+  <img src="screenshots/help.png" width="45%" alt="Окно «Справка»" />
+</p>
 
 **FruityBatty v1.0** — летучая мышь живёт поверх рабочего стола Windows: летает,
 ест яблоки, которые лежат тут же на экране, шарахается от резкого курсора,
