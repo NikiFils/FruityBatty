@@ -1,88 +1,68 @@
-# Отчёт по задаче 27 — один ползунок масштаба + колесо мыши (версия 1.0 не менялась)
+# Отчёт по задаче 28 — публикация FruityBatty v1.0 на GitHub
 
-Дата: 11.12.2026. Правились только два бага из `task.md`, новых фишек нет.
+Дата: 11.12.2026. Код не менялся — только git и выкладка.
 
-## 1. ОДИН ползунок масштаба
+## 1. Что сделано
 
-* В окне настроек остался **единственный ползунок «Масштаб декораций»**
-  (0.1 … 2.0, шаг 0.05). Ползунок «Размер цветов» удалён из **обоих** видов окна
-  (`customtkinter` и запасного `ttk`).
-* В коде второй ползунок убран целиком: нет `settings.flower_scale`, констант
-  `FLOWER_SCALE_MIN/MAX`, аргумента `Settings.update()`, ключа в `settings.json`
-  и подсказки `flower_scale`. Старый `settings.json` с этим ключом читается без
-  ошибок (лишний ключ игнорируется).
-* `decor_scale` применяется к темам по-разному (`bat\themes.py`):
-  * **«Новый год»** — гирлянда и еловая ветвь (`band_side(..., scale)`);
-  * **«Хэллоуин»** — паутина в верхних углах (`_paste_web`);
-  * **«8 Марта»** — базовый размер цветка: `flower_size(decor_scale)` =
-    `FLOWER_SIZE × масштаб`, то есть **1.0 → 56×56** (нормальный цветок),
-    0.5 → 28×28, 2.0 → 112×112, ниже 16 px не опускается (`FLOWER_MIN_PIXELS`).
-    `App._ensure_garden()` берёт `settings.decor_scale`, сад пересобирается под
-    новый кадр.
-* В подсказке к ползунку написано, что он делает в каждой из трёх тем.
+1. `git init` — репозиторий создан в корне проекта (Git ещё не был инициализирован).
+2. Перед `git add` проверено, что секреты и артефакты **не** попадут в коммит:
+   `git check-ignore -v` подтвердил, что `_github-kit/.env`,
+   `_github-kit/github_config.py`, `OUT/`, `build/`, `*.exe`, `__pycache__`
+   игнорируются. В индексе из «похожего на секрет» только `_github-kit/.env.example`
+   и исходник `bat/config.py`.
+3. Удалён мусорный пустой файл `8` в корне (след старого запуска с `2>&1`).
+4. `git add .` → **158 файлов**, `git commit -m "Release FruityBatty v1.0"`
+   → коммит **`fec481f`** (26 780 строк).
+5. `git branch -M main`; `git remote add origin https://github.com/NikiFils/FruityBatty.git`.
+6. `git push -u origin main` → **успешно** (`* [new branch] main -> main`,
+   ветка `main` отслеживает `origin/main`). Аутентификация — сохранённые
+   учётные данные GitHub (`NikiFils`) в Git Credential Manager: токен в команду
+   не подставлялся, `gh` не использовался.
+7. `git tag v1.0.0` + `git push origin v1.0.0` → **успешно**
+   (`* [new tag] v1.0.0 -> v1.0.0`).
+8. Проверка по API: `NikiFils/FruityBatty`, `private=false`,
+   `default_branch=main`; `git ls-remote origin` показывает `refs/heads/main` и
+   `refs/tags/v1.0.0` на одном коммите `fec481f`.
 
-## 2. Колесо мыши
+## 2. GitHub Actions
 
-Найдена **настоящая причина**, почему прошлый фикс не помог: `CTkSlider.unbind()`
-внутри `customtkinter` сначала снимает привязку, а потом **заново** вешает свою
-`_mouse_scroll_event` на внутренний `_canvas` (`_create_bindings`). Плюс
-`CTkScrollableFrame` вообще отказывается прокручивать окно, когда курсор над
-ползунком (`_check_if_valid_scroll`).
+Тег `v1.0.0` запустил `.github/workflows/release.yml` (сборка двух `.exe` на
+`windows-latest`), пуш в `main` — `.github/workflows/tests.yml` (тесты).
+**Оба прогона завершились успешно** (`completed / success`):
 
-Что сделано (`bat\settings_window.py`):
-
-* `_detach_wheel_tree(widget)` — **рекурсивный** обход **всех** дочерних виджетов
-  окна (`winfo_children()`, страховка от зацикливания `WHEEL_MAX_DEPTH`);
-* `_detach_wheel(widget)` — снимает `<MouseWheel>` с ползунка/списка **и** с его
-  внутренних холстов, причём **виджет первым, холст последним** (иначе
-  `customtkinter` возвращает привязку);
-* `_detach_wheel_classes(root)` — снимает **классовые** привязки Tk: `Scale`,
-  `TScale`, `Combobox`, `TCombobox`, `Spinbox`, `TSpinbox`;
-* типы из задачи (`WHEEL_WIDGET_TYPES`): `CTkSlider`, `CTkOptionMenu`,
-  `CTkComboBox`, `Scale`/`TScale`, `Combobox`/`TCombobox` (подклассы ловятся по
-  MRO);
-* `_disarm_wheels(root, canvas)` — вызывается **в конце** сборки окна (когда
-  созданы все виджеты), в обоих видах;
-* прокрутка вешается **только** на главный прокручиваемый холст:
-  `_bind_wheel_to_canvas()` (`canvas.bind` + `root.bind`, чтобы событие над
-  карточкой тоже дошло) и `_on_wheel()` — листает 20 px на щелчок, работает
-  только когда курсор над областью прокрутки (`_inside_widget`), возвращает
-  `"break"` (второй прокрутки нет). `bind_all` из `ttk`-вида убран,
-  у холста `yscrollincrement=1`.
+* Actions: https://github.com/NikiFils/FruityBatty/actions
+* Релиз по тегу: https://github.com/NikiFils/FruityBatty/actions/workflows/release.yml
+* Тесты: https://github.com/NikiFils/FruityBatty/actions/workflows/tests.yml
+* Опубликованный релиз: https://github.com/NikiFils/FruityBatty/releases/tag/v1.0.0
+  — к нему приложены `FruityBatty.exe` (33,9 МБ) и
+  `FruityBatty_launcher.exe` (13,3 МБ).
 
 ## 3. Файлы
 
 | Файл | Что изменилось |
 |---|---|
-| `bat\settings.py` | `DECOR_SCALE_MIN/MAX` = 0.1/2.0; удалены `flower_scale`, `FLOWER_SCALE_MIN/MAX`, ключ в файле, лог |
-| `bat\themes.py` | `flower_size(decor_scale)`: 1.0 → 56×56, `FLOWER_MIN_PIXELS` 16, `FLOWER_SCALE_RAW_MIN/MAX` 0.1/2.0; докстроки `band_side`/`_paste_web`/`draw_theme` |
-| `bat\loop.py` | `_ensure_garden()` берёт `settings.decor_scale`; логи без `flower_scale` |
-| `bat\settings_window.py` | удалён ползунок цветов и `flower_scale`; новая машинерия колеса (см. §2), подсказка про три темы |
-| `bat\renderer.py` | комментарий (размер цветка — от общего ползунка) |
-| `settings.json` | ключ `flower_scale` убран, `decor_scale` = 1.0 (было 0.15 — с ним цветы стали бы 16 px) |
-| `tests\test_settings_window.py` | переписан: обход дерева, порядок отвязки, классовые привязки, прокрутка, один ползунок |
-| `tests\test_settings.py`, `tests\test_themes.py` | тесты под 0.1…2.0 и общий масштаб |
-| `README.md`, `ASSETS_GUIDE.md`, `assets\themes\README.txt` | описание одного ползунка и колеса |
-| `memory-bank\*` | карта, changelog, активные задачи |
+| `.git/` | создан репозиторий, ветка `main`, remote `origin`, тег `v1.0.0` |
+| `8` | удалён (пустой мусорный файл) |
+| `_exchange/report.md`, `memory-bank/*` | отчёт по задаче 28 |
+| код, тесты, ассеты | **без изменений** (565 тестов как в задаче 27) |
 
-## 4. Проверка
+## 4. Как проверить
 
-* `py -3.15 -m unittest discover -s tests` → **Ran 565 tests … OK**.
-* `py -3.15 main.pyw --self-test` → `self-test: OK`.
-* Живьём на настоящих окнах (временный скрипт, удалён): в обоих видах окна
-  **8 «крутилок»** (6 ползунков + 2 выпадающих списка), у всех снято колесо,
-  `bind_class("Scale", "<MouseWheel>")` пуст, колесо над ползунком листает окно
-  (`yview` меняется), вне холста — ничего.
-* Собранный `OUT\FruityBatty.exe --settings --duration 10` — в логе
-  `колесо мыши: прокрутка только у холста, снято с 8 «крутилок» (и с 6 классов
-  Tk)`, окно открылось, 59.7 fps, выход чистый.
-* Сборка: `OUT\FruityBatty.exe` (35 232 090 байт) и
-  `OUT\FruityBatty_launcher.exe` (12 948 999 байт), лог `OUT\build.log`.
+1. Открыть https://github.com/NikiFils/FruityBatty — на месте `main.pyw`,
+   `bat/`, `assets/`, `tests/`, `.github/workflows/`.
+2. https://github.com/NikiFils/FruityBatty/actions — «Релиз» по тегу `v1.0.0`
+   и «Тесты» по `main`: оба прогона зелёные (`completed / success`).
+3. https://github.com/NikiFils/FruityBatty/releases/tag/v1.0.0 — приложены
+   `FruityBatty.exe` (33,9 МБ) и `FruityBatty_launcher.exe` (13,3 МБ).
+4. Локально: `git log --oneline -1`, `git remote -v`, `git tag`, `git status`
+   (рабочее дерево чистое).
 
-## 5. Замечание для Заказчика
+## 5. Замечания
 
-Единственный ползунок теперь 0.1…2.0, где **1.0 — «как нарисовано»**. В
-`settings.json` он выставлен в **1.0** (раньше там стояло 0.15 для гирлянды) —
-иначе цветы снова стали бы 16-пиксельными. Если гирлянда кажется крупной —
-уменьшайте ползунок: цветы уменьшатся вместе с ней, это и есть смысл одного
-общего масштаба.
+* По `git add .` в публичный репозиторий попали служебные папки `_exchange/`
+  (`task.md`, отчёты), `memory-bank/`, `_github-kit/`, `pic/` (мастер-архив
+  картинок, 14,7 МБ) и `.clinerules/`. Если держать их публично не нужно:
+  `git rm -r --cached _exchange pic` и дописать в `.gitignore` — код и релиз
+  `.exe` от этого не зависят.
+* `OUT/` и `build/` (233 МБ) остались локально, в репозиторий не пошли —
+  `.exe` прикладывает workflow.

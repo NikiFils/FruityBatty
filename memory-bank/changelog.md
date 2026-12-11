@@ -1,5 +1,27 @@
 # История изменений (Changelog)
 
+## 11.12.2026 — Задача 28: код выложен на GitHub (публичный релиз v1.0.0)
+
+* `git init` в корне проекта, `git add .` → **158 файлов**, коммит
+  **`fec481f`** «Release FruityBatty v1.0», ветка `main`, remote `origin` —
+  `https://github.com/NikiFils/FruityBatty.git`.
+* `git push -u origin main` — **успешно**; аутентификация через Git Credential
+  Manager (сохранённый аккаунт `NikiFils`), `gh` и токены в командах не
+  использовались.
+* Тег **`v1.0.0`** создан и отправлен; `git ls-remote origin` показывает
+  `refs/heads/main` и `refs/tags/v1.0.0` на одном коммите.
+* Оба прогона Actions **завершились успешно** (`completed / success`):
+  `release.yml` по тегу собрал и приложил к релизу `v1.0.0`
+  `FruityBatty.exe` (33,9 МБ) и `FruityBatty_launcher.exe` (13,3 МБ),
+  `tests.yml` по пушу в `main` прошёл зелёным:
+  https://github.com/NikiFils/FruityBatty/actions
+* Перед коммитом проверено `git check-ignore`: `_github-kit/.env`,
+  `_github-kit/github_config.py`, `OUT/`, `build/`, `*.exe`, `__pycache__`
+  в репозиторий **не** попали (233 МБ артефактов остались локально).
+* Удалён пустой мусорный файл `8` в корне; код и тесты не менялись
+  (**565 тестов `OK`** — как в задаче 27).
+* Отчёт — `_exchange\report.md`.
+
 ## 11.12.2026 — Задача 27: ОДИН ползунок масштаба, колесо мыши — только прокрутка
 
 * **Ползунок масштаба остался ОДИН — «Масштаб декораций»** (`bat\settings.py`):

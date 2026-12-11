@@ -1,5 +1,16 @@
 # Карта проекта — FruityBatty (летучая мышь на рабочий стол)
 
+> Обновлено: 11.12.2026 (задача 28): **код выложен на GitHub** —
+> https://github.com/NikiFils/FruityBatty (публичный, `private=false`, ветка
+> `main`, коммит **`fec481f`** «Release FruityBatty v1.0», тег **`v1.0.0`**).
+> Git инициализирован в корне проекта, remote `origin` — HTTPS этого
+> репозитория, аутентификация — Git Credential Manager (аккаунт `NikiFils`);
+> токен в файлы проекта не попадает: `.gitignore` держит `_github-kit/.env`,
+> `_github-kit/github_config.py`, `OUT/`, `build/`, `*.exe`. По тегу `v*`
+> запускается `release.yml` (два `.exe`), по пушу в `main` — `tests.yml`;
+> прогоны: https://github.com/NikiFils/FruityBatty/actions. Кода задача 28 не
+> касалась (565 тестов — как в задаче 27).
+>
 > Обновлено: 11.12.2026 (задача 27, версия 1.0 не менялась): **ползунок
 > масштаба остался ОДИН — «Масштаб декораций» 0.1…2.0** (`settings.decor_scale`);
 > ползунок «Размер цветов» (`flower_scale`) удалён из настроек, из окна настроек
@@ -128,6 +139,7 @@
 | `_exe\` | сборщик `.exe` (копия набора `_Project-kit\_exe`) |
 | `_github-kit\` | GitHub: токен, скриншоты, иконки, шаблоны CI (копия набора) |
 | `.github\workflows\` | CI GitHub Actions: `tests.yml` (тесты), `release.yml` (сборка `.exe` по тегу `v*`) |
+| `.git\` | локальный репозиторий (задача 28): ветка `main`, remote `origin` → `https://github.com/NikiFils/FruityBatty.git`, тег `v1.0.0` |
 | `_Project-kit\` | исходные наборы Заказчика (не трогать) |
 | `OUT\`, `build\` | артефакты сборки (в `.gitignore`) |
 
@@ -212,7 +224,7 @@
 | `memory-bank\TASKS_ACTIVE.md` | активные задачи и очередь (Roadmap): что делаем сейчас, что дальше | Cline |
 | `memory-bank\TASKS_ARCHIVE.md` | выполненные задачи (1–21) с датами и файлами, отложенные идеи, отклонённые гипотезы | Cline |
 | `memory-bank\KNOWLEDGE_BASE.md` | конспект: Pollinations, ComfyUI + LayerDiffuse, rembg, CC0-паки, риски, отложенные идеи, проверенные и отклонённые гипотезы | Cline |
-| `_exchange\report.md` | отчёт по задаче (перезаписывается): последний — задача 27 (один ползунок «Масштаб декораций» 0.1–2.0 на все темы, второй ползунок удалён, колесо мыши только прокручивает окно — рекурсивный обход всех виджетов, `.exe` пересобран) | Cline |
+| `_exchange\report.md` | отчёт по задаче (перезаписывается): последний — задача 28 (код выложен на GitHub: коммит `fec481f`, ветка `main`, тег `v1.0.0`, запущены Actions «Релиз» и «Тесты») | Cline |
 | `_exchange\report_research_anim.md` | **исследование задачи 14**: 4 вектора (автоспрайты, полуавтомат, оживление статики, фоны), 25+ инструментов со ссылками/ценами/API, сравнение, 3 сценария внедрения, правила приёмника, найденный блокер анимации | Cline |
 | `_exchange\wrk\anim_examples\` | **папка удалена в задаче 22**: ссылки и промпты по арту перенесены в `memory-bank\KNOWLEDGE_BASE.md` (§8) | Cline |
 | `_exchange\report_assets.md` | **удалён** по задаче 11 (содержимое перенесено в `KNOWLEDGE_BASE.md` и архив) | Cline |
