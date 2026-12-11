@@ -11,7 +11,7 @@
    игнорируются. В индексе из «похожего на секрет» только `_github-kit/.env.example`
    и исходник `bat/config.py`.
 3. Удалён мусорный пустой файл `8` в корне (след старого запуска с `2>&1`).
-4. `git add .` → **158 файлов**, `git commit -m "Release FruityBatty v1.0"`
+4. `git add -A` → **158 файлов**, `git commit -m "Release FruityBatty v1.0"`
    → коммит **`fec481f`** (26 780 строк).
 5. `git branch -M main`; `git remote add origin https://github.com/NikiFils/FruityBatty.git`.
 6. `git push -u origin main` → **успешно** (`* [new branch] main -> main`,
@@ -21,8 +21,12 @@
 7. `git tag v1.0.0` + `git push origin v1.0.0` → **успешно**
    (`* [new tag] v1.0.0 -> v1.0.0`).
 8. Проверка по API: `NikiFils/FruityBatty`, `private=false`,
-   `default_branch=main`; `git ls-remote origin` показывает `refs/heads/main` и
-   `refs/tags/v1.0.0` на одном коммите `fec481f`.
+   `default_branch=main`; `git ls-remote origin` показывает
+   `refs/heads/main` и `refs/tags/v1.0.0`.
+9. После проверки обновлены `_exchange/report.md` и `memory-bank/*`
+   (отчёт, changelog, карта, активные задачи) — отдельный коммит
+   **`f0a888f`** «Docs: отчёт по задаче 28…», он тоже отправлен в `main`.
+   Тег `v1.0.0` остался на `fec481f` — именно из него собран релиз.
 
 ## 2. GitHub Actions
 
