@@ -1,8 +1,0 @@
-# _github-kit — зависимости скриншотов (хватает Python 3.10+):
-#     py -3 -m pip install -r _github-kit\requirements.txt
-
-# screenshot.py — снимок всего экрана (Pillow / ImageGrab)
-pillow
-
-# screenshot_window.py — снимок одного окна (Win32 PrintWindow, только ctypes)
-uppercut-windows-window-capture

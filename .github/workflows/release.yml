@@ -5,8 +5,10 @@
 #
 # Сборка идёт только через `_exe\build_exe.py` (он же добавляет --collect-all,
 # --hidden-import, следит за Python 3.15 и повторяет сборку при 0xC0000142).
-# Иконка .exe берётся автоматически: `_github-kit\icon\icon.ico` или `icon.ico`
-# в корне, если файл есть.
+# Иконка .exe берётся автоматически (задача 29): `_github-kit\icon\icon.ico`,
+# `icon.ico` в корне или `assets\icon.ico`, если файл есть. Служебной папки
+# `_github-kit` в репозитории нет, поэтому в CI иконку даёт `assets\icon.ico`
+# (копия иконки с парящей мышью).
 #
 # Размер: `--collect-all pygame` НЕ используется намеренно — собственный хук
 # pygame сам переносит SDL-DLL и шрифт, а collect-all тащил ещё docs/examples/

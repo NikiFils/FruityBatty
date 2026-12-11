@@ -72,6 +72,16 @@ Flet 1.x поднимает локальный сервер из отдельн�
     python build_exe.py --launcher-collect-all assets   # данные и лончеру
     python build_exe.py --no-pause       # не ждать Enter в конце (для CI)
 
+Иконка .exe
+-----------
+`--icon ФАЙЛ.ico` главнее всего. Без него иконка ищется по порядку: корень
+проекта (`<Имя>.ico`, `icon.ico`, `app.ico`, `logo.ico`), затем
+`_github-kit\\icon\\`, затем `assets\\` (задача 29). Для FruityBatty рабочая
+иконка — `_github-kit\\icon\\icon.ico` (парение мыши, 256x256 и мелкие
+размеры), а `assets\\icon.ico` — её копия в репозитории: GitHub Actions
+служебных папок не видит, и сборка по тегу тоже получает иконку. Какую именно
+иконку взяли, печатается в консоль и в `OUT\\build.log`.
+
 Логи
 ----
     OUT\\build.log   полный вывод PyInstaller (UTF-8, перезаписывается)
@@ -157,9 +167,12 @@ COMMON_HIDDEN_IMPORTS = ("pillow_heif", "pillow_avif", "pyheif", "openpyxl",
                          "charset_normalizer")
 
 # Откуда брать иконку, если не задан --icon: сначала корень проекта, затем
-# папка набора `_github-kit\icon` (второй этап поиска, см. find_icon).
+# папка набора `_github-kit\icon`, затем `assets` (задача 29: в репозитории
+# лежит копия `assets\icon.ico`, поэтому иконка есть и в GitHub Actions, где
+# служебной папки `_github-kit` нет).
 ICON_CANDIDATES = ("icon.ico", "app.ico", "logo.ico")
 KIT_ICON_DIR = Path("_github-kit") / "icon"
+ASSETS_ICON_DIR = Path("assets")
 
 NO_ENTRY_TEXT = (
     "В корне проекта не найдено ни одного .pyw или .py:\n"
@@ -651,19 +664,23 @@ def check_pyinstaller(log):
 
 
 def icon_search_dirs(root):
-    """Где искать иконку: сначала корень проекта, затем `_github-kit\\icon`."""
-    return (root, root / KIT_ICON_DIR)
+    """Где искать иконку: корень проекта, `_github-kit\\icon`, затем `assets\\`."""
+    return (root, root / KIT_ICON_DIR, root / ASSETS_ICON_DIR)
 
 
 def find_icon(root, name, opts, log=None):
-    """Иконка для .exe в два этапа.
+    """Иконка для .exe в три этапа.
 
     Порядок поиска:
 
     1. явный `--icon` (путь относительно корня проекта) — если файла нет,
        это ошибка пользователя: предупреждаем и собираем без иконки;
     2. корень проекта: `<Имя>.ico`, `icon.ico`, `app.ico`, `logo.ico`;
-    3. папка набора: `<корень>\\_github-kit\\icon\\` с теми же именами.
+    3. папка набора: `<корень>\\_github-kit\\icon\\` с теми же именами;
+    4. `assets\\` с теми же именами — задача 29: рабочая иконка проекта
+       `FruityBatty` лежит в `_github-kit\\icon\\icon.ico`, а её копия
+       `assets\\icon.ico` едет в репозиторий, поэтому сборка в GitHub Actions
+       (где служебных папок нет) тоже получает иконку с парящей мышью.
 
     Иконки нет и `--icon` не передан — обычный сценарий: собираем без иконки
     молча, без предупреждения. Предупреждение пишется в консоль и в лог
@@ -681,6 +698,7 @@ def find_icon(root, name, opts, log=None):
         for candidate in (name + ".ico", *ICON_CANDIDATES):
             path = directory / candidate
             if path.is_file():
+                say(f"        иконка .exe: {path}", log)
                 return path
     return None
 
