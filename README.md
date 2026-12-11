@@ -1,12 +1,26 @@
 # FruityBatty
 
 <p align="center">
-  <img src="screenshots/settings.png" width="45%" alt="Окно настроек: дружба, ползунки, характер, звук" />
-  <img src="screenshots/tray.png" width="45%" alt="Меню иконки в трее с открытым подменю «Аксессуары»" />
+  <img src="screenshots/settings.png" width="45%" alt="Окно настроек: шкала дружбы, галочки, ползунки, характер, звук" />
+  <img src="screenshots/tray.png" width="45%" alt="Меню иконки в трее: настройки, статус, звук, музыка, характер, темы, аксессуары" />
 </p>
 <p align="center">
-  <img src="screenshots/about.png" width="45%" alt="Окно «О программе»" />
-  <img src="screenshots/help.png" width="45%" alt="Окно «Справка»" />
+  <sub><b>Окно настроек</b> — дружба, галочки, ползунки, характер, звук</sub><br />
+  <sub><b>Меню в трее</b> — всё применяется сразу, без окна настроек</sub>
+</p>
+<p align="center">
+  <img src="screenshots/about.png" width="45%" alt="Окно «О программе»: FruityBatty v1.0, автор, возможности, лицензия" />
+  <img src="screenshots/help.png" width="45%" alt="Окно «Справка»: как кормить, дружба и сытость, как гладить, клавиши" />
+</p>
+<p align="center">
+  <sub><b>О программе</b> — версия, автор, лицензия</sub><br />
+  <sub><b>Справка</b> — как кормить и гладить, горячие клавиши</sub>
+</p>
+<p align="center">
+  <img src="screenshots/launcher.png" width="90%" alt="Лончер зависимостей Bat_launcher: таблица пакетов и состояние, кнопки «Проверить» и «Установить»" />
+</p>
+<p align="center">
+  <sub><b>Лончер</b> <code>FruityBatty_launcher.exe</code> — проверяет и доставляет недостающие библиотеки</sub>
 </p>
 
 **FruityBatty v1.0** — летучая мышь живёт поверх рабочего стола Windows: летает,
