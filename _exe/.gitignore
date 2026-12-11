@@ -1,0 +1,7 @@
+# Артефакты сборки
+OUT/
+build/
+dist/
+*.exe
+*.spec
+__pycache__/

@@ -1,0 +1,35 @@
+# Секреты и ключи (всегда)
+key.txt
+.env
+.env.*
+!.env.example
+github_config.py
+*.pem
+*.key
+
+# Артефакты сборки _exe — выкладываются через `gh release create`, не git add
+*.exe
+*.msi
+*.zip
+OUT/
+build/
+dist/
+
+# Мусор (логи, кэш, временные файлы)
+*.log
+*.tmp
+.DS_Store
+Thumbs.db
+
+# Зависимости (если есть)
+node_modules/
+venv/
+__pycache__/
+
+# Рабочая папка генератора и умного импорта спрайтов (задача 8)
+_exchange/wrk/out/
+_exchange/wrk/inbox/
+
+# Лончер зависимостей (задача 11): журнал установки и список «неустановимых»
+bat_pip.log
+.bat_skip_install.json

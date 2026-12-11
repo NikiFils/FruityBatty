@@ -1,0 +1,89 @@
+# Релиз: по тегу v* собираются ДВА .exe (виджет и лончер зависимостей) и
+# прикладываются к GitHub Release.
+#
+#   git tag v1.0.0 && git push origin v1.0.0
+#
+# Сборка идёт только через `_exe\build_exe.py` (он же добавляет --collect-all,
+# --hidden-import, следит за Python 3.15 и повторяет сборку при 0xC0000142).
+# Иконка .exe берётся автоматически: `_github-kit\icon\icon.ico` или `icon.ico`
+# в корне, если файл есть.
+#
+# Размер: `--collect-all pygame` НЕ используется намеренно — собственный хук
+# pygame сам переносит SDL-DLL и шрифт, а collect-all тащил ещё docs/examples/
+# tests (14 МБ) и через surfarray/sndarray вытягивал numpy (31 МБ).
+# `--exclude-module numpy` добивает остатки: звук (pygame.mixer) numpy не нужен.
+name: Релиз
+
+on:
+  push:
+    tags:
+      - 'v*'
+
+# без этого action-gh-release не сможет создать релиз
+permissions:
+  contents: write
+
+jobs:
+  build-exe:
+    runs-on: windows-latest
+    env:
+      PYTHONUTF8: '1'
+      PYTHONIOENCODING: utf-8
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Python 3.15
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.15'
+
+      - name: Зависимости (pillow, pywin32, pystray, customtkinter, pygame-ce, pyinstaller)
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install -r requirements.txt
+          python -m pip install pyinstaller
+
+      - name: Тесты (unittest, без Win32 и GUI)
+        run: python -m unittest discover -s tests -v
+
+      - name: Сборка двух .exe (виджет + лончер)
+        # Два файла одной командой: основной виджет и FruityBatty_launcher (задача 23:
+        # программа называется FruityBatty v1.0, имена .exe — те же).
+        # `--collect-all assets` обязателен: без него PNG, WAV и PNG тем не
+        # попадут в --onefile.
+        # `--collect-all customtkinter` обязателен: без его тем и шрифтов окна
+        # молча свалятся на запасной ttk-вариант.
+        # pygame НЕ через --collect-all: хук пакета сам переносит SDL-DLL,
+        # а collect-all тянул docs/examples/tests и numpy (см. шапку файла).
+        run: >
+          python _exe\build_exe.py
+          --script main.pyw
+          --script Bat_launcher.pyw
+          --name FruityBatty
+          --launcher-name FruityBatty_launcher
+          --collect-all assets
+          --collect-all customtkinter
+          --exclude-module numpy
+          --exclude-module pygame.sndarray
+          --exclude-module pygame.surfarray
+          --no-pause
+
+      - name: Проверить, что собрались оба .exe
+        shell: pwsh
+        run: |
+          $main = Get-Item 'OUT\FruityBatty.exe' -ErrorAction SilentlyContinue
+          $launcher = Get-Item 'OUT\FruityBatty_launcher.exe' -ErrorAction SilentlyContinue
+          if (-not $main) { throw 'OUT\FruityBatty.exe не появился — смотрите OUT\build.log' }
+          if (-not $launcher) { throw 'OUT\FruityBatty_launcher.exe не появился — смотрите OUT\build.log' }
+          "Виджет : $($main.Name), $([math]::Round($main.Length / 1MB, 1)) МБ"
+          "Лончер : $($launcher.Name), $([math]::Round($launcher.Length / 1MB, 1)) МБ"
+          if (Test-Path OUT\build.log) { Get-Content OUT\build.log -Tail 40 }
+
+      - name: Приложить оба .exe к релизу
+        uses: softprops/action-gh-release@v2
+        with:
+          files: |
+            OUT/FruityBatty.exe
+            OUT/FruityBatty_launcher.exe
+          generate_release_notes: true
+          fail_on_unmatched_files: true

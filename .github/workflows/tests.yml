@@ -1,0 +1,32 @@
+# Тесты на каждый push и pull request.
+# ОС — windows-latest: виджет работает с Win32 через ctypes, а тесты читают
+# настоящие спрайты из assets\.
+name: Тесты
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  unittest:
+    runs-on: windows-latest
+    env:
+      # иначе русские строки в логе тестов превращаются в кракозябры
+      PYTHONUTF8: '1'
+      PYTHONIOENCODING: utf-8
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Python 3.15
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.15'
+
+      - name: Зависимости (pillow, pystray, customtkinter, pygame-ce)
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install -r requirements.txt
+
+      - name: Тесты (unittest, без Win32 и GUI)
+        run: python -m unittest discover -s tests -v

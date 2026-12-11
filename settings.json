@@ -1,0 +1,16 @@
+{
+  "speed_multiplier": 0.8,
+  "apple_spawn_interval": 15.0,
+  "reaction_radius": 320.0,
+  "hide_in_fullscreen": true,
+  "temperament": "normal",
+  "sound_effects": false,
+  "sound_effects_volume": 0.0,
+  "music": false,
+  "music_volume": 0.0,
+  "theme": "none",
+  "decor_scale": 0.1,
+  "accessory": "none",
+  "clickable": false,
+  "show_tooltips": false
+}
